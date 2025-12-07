@@ -1,0 +1,243 @@
+
+#Autorun
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK
+exec hash dbus-update-activation-environment 2>/dev/null && \
+     dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK
+exec "/usr/libexec/polkit-gnome-authentication-agent-1"
+exec swaync
+exec wl-clip-persist --clipboard regular --display wayland-1
+exec wl-paste --list-types | wl-copy
+exec nm-applet
+exec blueman-applet
+exec python /home/clevex/.config/alternating_layouts.py
+exec_always gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+exec_always gsettings set org.gnome.desktop.interface enable-animations "false"
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec_always export XDG_CURRENT_DESKTOP=sway
+exec_always export XDG_SESSION_TYPE=wayland
+exec_always export XDG_SESSION_DESKTOP=sway
+exec_always export MOZ_ENABLE_WAYLAND=1
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+# Your preferred terminal emulator
+set $term kitty
+set $browser chromium --enable-features=UseOzonePlatform --ozone-platform=wayland
+set $explorer dolphin
+# Your preferred application launcher
+set $menu exec wofi -H 400 -W 600 --show drun --insensitive -I | xargs swaymsg exec --
+exec waybar
+
+	#Output configuration
+	output * bg /home/clevex/Downloads/wall8.jpg fill
+	
+	# Example configuration:
+	output HDMI-A-1 resolution 1920x1080 position 1920,0
+	
+	   input type:keyboard {
+	       xkb_layout "eu,ru,ua"
+	       xkb_options grp:alt_shift_toggle
+	       repeat_delay 500
+	       repeat_rate 50
+	   }
+	input "2522:31517:COMPANY__USB_Device" {
+    pointer_accel -0.4
+	}
+
+	#Гапсы
+	#gaps outer 10
+	gaps inner 11
+	smart_gaps off
+
+	#ЗАПУСК В ПЛАВАЮЩЕМ РЕЖИМЕ
+	for_window [app_id="imv"] floating enable
+	for_window [app_id="file-roller"] floating enable
+	for_window [title="Steam Settings"] floating enable
+	for_window [title="file-roller"] floating enable
+	for_window [title="Свойства"] floating enable
+	for_window [title="Dolphin"] floating enable
+	for_window [app_id="blueman-manager"] floating enable
+
+		# Key bindings
+    # Start a terminal
+    bindsym $mod+Return exec $term
+
+    # Kill focused window
+    bindsym $mod+Q kill
+    
+	# Start Browser
+	bindsym $mod+B exec $browser
+
+	# Start SwayLock
+	bindsym $mod+m exec swaylock	
+
+    # Start your launcher
+    bindsym $mod+space exec $menu
+
+	# Start Explorer
+	bindsym $mod+e exec $explorer
+
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+c reload
+
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    
+# Moving around:
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    # Ditto, with arrow keys
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+# Workspaces:
+  	 bindsym $mod+1 [workspace = 1]  move workspace to output current; workspace number 1
+     bindsym $mod+2 [workspace = 2]  move workspace to output current; workspace number 2
+     bindsym $mod+3 [workspace = 3]  move workspace to output current; workspace number 3
+     bindsym $mod+4 [workspace = 4]  move workspace to output current; workspace number 4
+     bindsym $mod+5 [workspace = 5]  move workspace to output current; workspace number 5
+     bindsym $mod+6 [workspace = 6]  move workspace to output current; workspace number 6
+     bindsym $mod+7 [workspace = 7]  move workspace to output current; workspace number 7
+     bindsym $mod+8 [workspace = 8]  move workspace to output current; workspace number 8
+     bindsym $mod+9 [workspace = 9]  move workspace to output current; workspace number 9
+     bindsym $mod+0 [workspace = 10] move workspace to output current; workspace number 10
+    
+     bindsym $mod+Shift+1 move container to workspace number 1;  workspace number 1
+     bindsym $mod+Shift+2 move container to workspace number 2;  workspace number 2
+     bindsym $mod+Shift+3 move container to workspace number 3;  workspace number 3
+     bindsym $mod+Shift+4 move container to workspace number 4;  workspace number 4
+     bindsym $mod+Shift+5 move container to workspace number 5;  workspace number 5
+     bindsym $mod+Shift+6 move container to workspace number 6;  workspace number 6
+     bindsym $mod+Shift+7 move container to workspace number 7;  workspace number 7
+     bindsym $mod+Shift+8 move container to workspace number 8;  workspace number 8
+     bindsym $mod+Shift+9 move container to workspace number 9;  workspace number 9
+     bindsym $mod+Shift+0 move container to workspace number 10; workspace number 10
+    # Layout stuff:
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+t floating toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+    
+# Scratchpad:
+    bindsym $mod+Shift+minus move scratchpad
+    bindsym $mod+minus scratchpad show
+
+    #opacity window
+ 	for_window
+ 	{
+ 	  [app_id = "chromium"] floating disable; \
+ 	   opacity  0.8
+ 	}
+ 		for_window
+ 	{
+ 	  [title = "Vesktop"] floating disable; \
+ 	   opacity  0.9
+ 	}
+ 		for_window
+ 	{
+ 	  [app_id = "dolphin"] floating disable; \
+ 	   opacity  0.9
+ 	}
+ 		for_window
+ 	{
+ 	  [title = "AyuGram"] floating disable; \
+ 	   opacity  0.9
+ 	}
+		for_window
+ 	{
+ 	  [title = "Steam"] floating disable; \
+ 	   opacity  0.9
+ 	}
+ 		for_window
+ 	{
+ 	  [app_id = "waybar"] floating disable; \
+ 	   opacity  0.9
+ 	}
+ 		for_window
+ 	{
+ 	  [title = "Spotify"] floating disable; \
+ 	   opacity  0.9
+ 	}
+# Resizing containers:
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+	#swayfx
+	blur enable
+	corner_radius 7
+	shadows enable
+	blur_xray enable
+	layer_effects "waybar" {
+	    blur enable
+	    blur_ignore_transparent enable;
+	}
+	layer_effects "wofi" {
+		    corner_radius 10;
+		    blur enable
+		    blur_ignore_transparent enable;
+		}
+	
+
+	
+bindsym $mod+r mode "resize"
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+   	bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%+
+   	bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+    # Special key to take a screenshot with grim
+    bindsym $mod+x exec grim
+
+default_border pixel 1
+
+client.focused          #7d7d7d #7d7d7d #7d7d7d #7d7d7d #7d7d7d
+
+}
+
+
